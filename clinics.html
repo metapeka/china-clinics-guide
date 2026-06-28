@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏥 Список клиник — Китайские клиники для детей с SNHL и РАС</title>
+<style>
+  :root {
+    --nature-green: #5B8C5A; --nature-light: #7BA05B; --nature-lighter: #9DC183;
+    --nature-dark: #3D6B4F; --nature-pale: #8FBC8F; --nature-muted: #6B8E6B;
+    --nature-bg: #A8D5A2; --text-main: #333; --text-muted: #555;
+    --bg-body: #fafcf9; --bg-card: #fff; --border: #e0e8dd;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg-body); color:var(--text-main); line-height:1.6; }
+  header { background: linear-gradient(135deg, var(--nature-dark) 0%, var(--nature-green) 100%); color:white; padding:40px 20px; text-align:center; }
+  header h1 { margin:0; font-size:2em; }
+  header p { margin:10px 0 0; opacity:.9; }
+  .nav { text-align:center; padding:15px; background:var(--bg-card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
+  .nav a { color:var(--nature-dark); text-decoration:none; margin:0 15px; font-weight:600; padding:6px 14px; border-radius:20px; transition:.2s; }
+  .nav a:hover, .nav a.active { background:var(--nature-bg); }
+  .container { max-width:1200px; margin:0 auto; padding:30px 20px; }
+  .filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:25px; justify-content:center; }
+  .filter-btn { border:1px solid var(--nature-green); background:var(--bg-card); color:var(--nature-green); padding:6px 16px; border-radius:20px; cursor:pointer; font-size:.9em; transition:.2s; }
+  .filter-btn:hover, .filter-btn.active { background:var(--nature-green); color:white; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:20px; }
+  .card { background:var(--bg-card); border-radius:12px; border:1px solid var(--border); padding:22px; box-shadow:0 2px 8px rgba(91,140,90,.08); transition:transform .2s,box-shadow .2s; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 6px 20px rgba(91,140,90,.15); }
+  .card-header { display:flex; justify-content:space-between; align-items:start; margin-bottom:12px; }
+  .card-title { font-size:1.15em; font-weight:700; color:var(--nature-dark); margin:0; }
+  .badge { font-size:.75em; padding:3px 10px; border-radius:12px; font-weight:600; }
+  .badge-jci { background:#d4edda; color:#155724; }
+  .badge-tier1 { background:#fff3cd; color:#856404; }
+  .badge-tier2 { background:#e2e3e5; color:#383d41; }
+  .badge-ngo { background:#d1ecf1; color:#0c5460; }
+  .city { color:var(--text-muted); font-size:.9em; margin-bottom:8px; }
+  .specs { font-size:.9em; color:var(--text-muted); margin-bottom:12px; }
+  .specs strong { color:var(--nature-dark); }
+  .contact { font-size:.85em; color:var(--nature-muted); border-top:1px solid var(--border); padding-top:10px; margin-top:10px; }
+  .contact a { color:var(--nature-green); text-decoration:none; }
+  .contact a:hover { text-decoration:underline; }
+  .section-title { font-size:1.5em; color:var(--nature-dark); margin:40px 0 20px; padding-bottom:8px; border-bottom:2px solid var(--nature-lighter); }
+  .note { background:#f5faf4; border-left:4px solid var(--nature-green); padding:14px 18px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.9em; color:var(--text-muted); }
+  footer { text-align:center; padding:30px; color:var(--text-muted); font-size:.85em; border-top:1px solid var(--border); margin-top:40px; }
+  footer a { color:var(--nature-green); }
+  @media(max-width:600px){ .grid{grid-template-columns:1fr;} header h1{font-size:1.5em;} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏥 Список клиник и центров</h1>
+  <p>Китайские медицинские учреждения для детей с нейросенсорной тугоухостью и аутизмом</p>
+</header>
+
+<div class="nav">
+  <a href="index.html">📖 Полный отчёт</a>
+  <a href="clinics.html" class="active">🏥 Список клиник</a>
+  <a href="https://github.com/metapeka/china-clinics-guide" target="_blank">💻 GitHub</a>
+</div>
+
+<div class="container">
+
+<div class="note">
+  <strong>⚠️ Важно:</strong> Субсидии и страхование доступны только резидентам с Hukou (户口). Иностранцы оплачивают лечение полностью. Всегда проверяйте JCI/Class A Level III аккредитацию перед поездкой.
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filter('all')">Все</button>
+  <button class="filter-btn" onclick="filter('snhl')">SNHL / CI</button>
+  <button class="filter-btn" onclick="filter('asd')">РАС / Аутизм</button>
+  <button class="filter-btn" onclick="filter('tcm')">ТКМ</button>
+  <button class="filter-btn" onclick="filter('beijing')">Пекин</button>
+  <button class="filter-btn" onclick="filter('shanghai')">Шанхай</button>
+  <button class="filter-btn" onclick="filter('guangzhou')">Гуанчжоу</button>
+  <button class="filter-btn" onclick="filter('jci')">JCI ✅</button>
+</div>
+
+<h2 class="section-title" id="snhl">🦻 Клиники SNHL — Кохлеарная имплантация и генная терапия</h2>
+<div class="grid" id="snhl-grid">
+
+<div class="card" data-tags="snhl shanghai jci tier1">
+  <div class="card-header">
+    <h3 class="card-title">Fudan University EENT Hospital</h3>
+    <span class="badge badge-jci">JCI</span>
+  </div>
+  <div class="city">📍 Shanghai · 复旦大学附属眼耳鼻喉科医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Кохлеарная имплантация #1 в Китае, первая в мире генная терапия слуха (AAV1-hOTOF, OTOF-мутации)<br>
+    <strong>Объём:</strong> 2000+ CI с 1997, 6 детей в GT-программе<br>
+    <strong>GRADE:</strong> CI — High, GT OTOF — Moderate
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.eent.fudan.edu.cn" target="_blank">eent.fudan.edu.cn</a> · 
+    📧 international@eent.fudan.edu.cn · 
+    CMCS: medicalsh.com
+  </div>
+</div>
+
+<div class="card" data-tags="snhl shanghai jci tier1">
+  <div class="card-header">
+    <h3 class="card-title">Xinhua Hospital</h3>
+    <span class="badge badge-jci">JCI</span>
+  </div>
+  <div class="city">📍 Shanghai · 上海交通大学医学院附属新华医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Педиатрическая CI, 200+ имплантаций/год<br>
+    <strong>Город:</strong> Шанхайский центр, удобный для международных пациентов<br>
+    <strong>GRADE:</strong> CI — High
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.xinhua.com.cn" target="_blank">xinhua.com.cn</a>
+  </div>
+</div>
+
+<div class="card" data-tags="snhl beijing jci tier1">
+  <div class="card-header">
+    <h3 class="card-title">Beijing Tongren Hospital</h3>
+    <span class="badge badge-jci">JCI</span>
+  </div>
+  <div class="city">📍 Beijing · 首都医科大学附属北京同仁医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> ENT #2 в Китае, WHO Collaborating Centre, вестибулярные импланты<br>
+    <strong>Объём:</strong> Крупнейший ENT-центр Северного Китая<br>
+    <strong>GRADE:</strong> CI — High
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.trhos.com" target="_blank">trhos.com</a>
+  </div>
+</div>
+
+<div class="card" data-tags="snhl beijing jci tier1">
+  <div class="card-header">
+    <h3 class="card-title">Beijing Children’s Hospital</h3>
+    <span class="badge badge-jci">JCI</span>
+  </div>
+  <div class="city">📍 Beijing · 首都医科大学附属北京儿童医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Вестибулярные импланты при полной аплазии кохлеи (Xiaozhu case)<br>
+    <strong>Уникальность:</strong> Единственный центр в Китае с протоколом вестибулярных имплантов для детей<br>
+    <strong>GRADE:</strong> CI — High
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.bch.com.cn" target="_blank">bch.com.cn</a>
+  </div>
+</div>
+
+<div class="card" data-tags="snhl chengdu jci tier1">
+  <div class="card-header">
+    <h3 class="card-title">West China Hospital</h3>
+    <span class="badge badge-jci">JCI</span>
+  </div>
+  <div class="city">📍 Chengdu, Sichuan · 四川大学华西医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> 500+ CI/год, бесплатные CI для малоимущих семей<br>
+    <strong>Город:</strong> Ченду — низкая стоимость жизни, хороший международный отдел<br>
+    <strong>GRADE:</strong> CI — High
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.wcums.com" target="_blank">wcums.com</a>
+  </div>
+</div>
+
+<div class="card" data-tags="snhl beijing jci tier1">
+  <div class="card-header">
+    <h3 class="card-title">Yanda International Hospital</h3>
+    <span class="badge badge-jci">JCI</span>
+  </div>
+  <div class="city">📍 Beijing · 河北燕达国际医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> CI + международный отдел, concierge для иностранцев<br>
+    <strong>Уникальность:</strong> Специализированный international patient office, русскоязычная поддержка через агентства<br>
+    <strong>GRADE:</strong> CI — High
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.yandahealthcare.com" target="_blank">yandahealthcare.com</a>
+  </div>
+</div>
+
+<div class="card" data-tags="snhl jinan tier2">
+  <div class="card-header">
+    <h3 class="card-title">Shandong Provincial ENT Hospital</h3>
+    <span class="badge badge-tier2">Class A</span>
+  </div>
+  <div class="city">📍 Jinan, Shandong · 山东省耳鼻喉医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Региональный лидер CI, стандартные протоколы<br>
+    <strong>GRADE:</strong> CI — High
+  </div>
+  <div class="contact">📞 —</div>
+</div>
+
+<div class="card" data-tags="snhl dalian tier2">
+  <div class="card-header">
+    <h3 class="card-title">Dalian Military 967 Hospital</h3>
+    <span class="badge badge-tier2">Class A</span>
+  </div>
+  <div class="city">📍 Dalian, Liaoning · 大连967医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Региональный CI-центр, доступные цены<br>
+    <strong>GRADE:</strong> CI — High
+  </div>
+  <div class="contact">📞 —</div>
+</div>
+
+</div>
+
+<h2 class="section-title" id="asd">🧩 Центры РАС — Аутизм и реабилитация</h2>
+<div class="grid" id="asd-grid">
+
+<div class="card" data-tags="asd beijing jci tier1">
+  <div class="card-header">
+    <h3 class="card-title">PKU Sixth Hospital</h3>
+    <span class="badge badge-jci">JCI</span>
+  </div>
+  <div class="city">📍 Beijing · 北京大学第六医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> WHO Collaborating Centre, ABA, ESDM, rTMS, TEAS, eye-tracking/ML<br>
+    <strong>Эксперты:</strong> Prof. Han Jisheng (акупунктура с 1965), Prof. Li Yi (ML-скрининг)<br>
+    <strong>GRADE:</strong> ABA/ESDM — High
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.pkuph.cn" target="_blank">pkuph.cn</a>
+  </div>
+</div>
+
+<div class="card" data-tags="asd shanghai jci tier1">
+  <div class="card-header">
+    <h3 class="card-title">Fudan Children Hospital</h3>
+    <span class="badge badge-jci">JCI</span>
+  </div>
+  <div class="city">📍 Shanghai · 复旦大学附属儿科医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> National Children’s Medical Center, первая когорта скрининга аутизма в Китае<br>
+    <strong>Уникальность:</strong> Исследовательский отдел для международных пациентов, VR-реабилитация (RCT 60 детей)<br>
+    <strong>GRADE:</strong> ABA/ESDM — High
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.ch-fudan.com" target="_blank">ch-fudan.com</a>
+  </div>
+</div>
+
+<div class="card" data-tags="asd guangzhou jci tier1">
+  <div class="card-header">
+    <h3 class="card-title">Sun Yat-sen Third Hospital</h3>
+    <span class="badge badge-jci">JCI</span>
+  </div>
+  <div class="city">📍 Guangzhou · 中山大学附属第三医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> BSR-модель, NDBI, TEACCH, критическая оценка нетрадиционных методов<br>
+    <strong>Эксперт:</strong> Dr. Zou Xiaobing<br>
+    <strong>GRADE:</strong> TEACCH/PRT — High
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.zssy.com.cn" target="_blank">zssy.com.cn</a>
+  </div>
+</div>
+
+<div class="card" data-tags="asd beijing ngo">
+  <div class="card-header">
+    <h3 class="card-title">Beijing Stars and Rain</h3>
+    <span class="badge badge-ngo">NGO</span>
+  </div>
+  <div class="city">📍 Beijing · 北京星星雨教育研究所</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Первая в Китае (1993), ABA, TEACCH, сенсорная интеграция<br>
+    <strong>Объём:</strong> 99 центров ABA, 73 сенсорная интеграция, 36 TEACCH<br>
+    <strong>Уникальность:</strong> Данные опубликованы в Molecular Autism<br>
+    <strong>GRADE:</strong> ABA/TEACCH — High
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.starsrain.org" target="_blank">starsrain.org</a>
+  </div>
+</div>
+
+<div class="card" data-tags="asd shanghai ngo">
+  <div class="card-header">
+    <h3 class="card-title">Shanghai Aihao</h3>
+    <span class="badge badge-ngo">NGO</span>
+  </div>
+  <div class="city">📍 Shanghai · 上海爱好儿童康复培训中心</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Инклюзивное образование, 5000+ детей (2–29 лет)<br>
+    <strong>Основатель:</strong> Yang Xiaoyan (мать ребёнка с РАС)<br>
+    <strong>Субсидия:</strong> Shanghai DPF 24,000¥/год<br>
+    <strong>GRADE:</strong> Инклюзия — Moderate
+  </div>
+  <div class="contact">📞 —</div>
+</div>
+
+<div class="card" data-tags="asd nanjing tier2">
+  <div class="card-header">
+    <h3 class="card-title">Jiangning Mingxin</h3>
+    <span class="badge badge-tier2">AAAA</span>
+  </div>
+  <div class="city">📍 Nanjing, Jiangsu · 南京江宁明馨</div>
+  <div class="specs">
+    <strong>Специализация:</strong> BCBA, ABA, NDBI, 1500 м²<br>
+    <strong>Аккредитация:</strong> AAAA (китайский рейтинг)<br>
+    <strong>Примечание:</strong> Заявляют 95% эффективности — требует независимой верификации<br>
+    <strong>GRADE:</strong> ABA — High
+  </div>
+  <div class="contact">📞 025-52152238</div>
+</div>
+
+<div class="card" data-tags="asd shenzhen tech">
+  <div class="card-header">
+    <h3 class="card-title">Dami & Xiaomi (RICE AI)</h3>
+    <span class="badge badge-tier1">Tech</span>
+  </div>
+  <div class="city">📍 Shenzhen · 大米和小米</div>
+  <div class="specs">
+    <strong>Специализация:</strong> AI-платформа RICE, 80M+ тегов, 76 центров в 37 городах<br>
+    <strong>Уникальность:</strong> Генерация персонализированных материалов за 10 мин, AWS-инфраструктура<br>
+    <strong>Финансирование:</strong> Series C $83M<br>
+    <strong>GRADE:</strong> AI-реабилитация — Low–Moderate
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.riceai.com" target="_blank">riceai.com</a>
+  </div>
+</div>
+
+</div>
+
+<h2 class="section-title" id="tcm">🌿 ТКМ и даосские центры</h2>
+<div class="grid" id="tcm-grid">
+
+<div class="card" data-tags="tcm beijing">
+  <div class="card-header">
+    <h3 class="card-title">PKU Sixth Hospital — TCM отдел</h3>
+    <span class="badge badge-tier2">TCM</span>
+  </div>
+  <div class="city">📍 Beijing · 北京大学第六医院</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Акупунктура (Jin San), травы, туйна для РАС<br>
+    <strong>GRADE:</strong> Акупунктура РАС — Very Low, Травы — Very Low<br>
+    <strong>Позиционирование:</strong> Адъюнвантная (вспомогательная) терапия
+  </div>
+  <div class="contact">
+    🔗 <a href="https://www.pkuph.cn" target="_blank">pkuph.cn</a>
+  </div>
+</div>
+
+<div class="card" data-tags="tcm guangzhou">
+  <div class="card-header">
+    <h3 class="card-title">Guangzhou Women & Children’s Medical Center</h3>
+    <span class="badge badge-tier2">TCM</span>
+  </div>
+  <div class="city">📍 Guangzhou · 广州市妇女儿童医疗中心</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Jin San акупунктура для детей с тяжёлым аутизмом<br>
+    <strong>Кейс:</strong> 4-летний мальчик, без речи → первые слова после 3 сеансов<br>
+    <strong>GRADE:</strong> Very Low (single case, no RCT)
+  </div>
+  <div class="contact">📞 —</div>
+</div>
+
+<div class="card" data-tags="tcm hubei">
+  <div class="card-header">
+    <h3 class="card-title">Wudang Taoist Medicine Center</h3>
+    <span class="badge badge-tier2">Daoist</span>
+  </div>
+  <div class="city">📍 Danjiangkou, Hubei · 武当山道教医药</div>
+  <div class="specs">
+    <strong>Специализация:</strong> Four-One Therapy (печь, руки, игла, трава)<br>
+    <strong>Примечание:</strong> Культурное наследие Хубэй (2008), нет прямых педиатрических программ для РАС/SNHL<br>
+    <strong>Регуляторика:</strong> Без сертификата 中医医师 = нелегальная медицинская практика
+  </div>
+  <div class="contact">📞 —</div>
+</div>
+
+</div>
+
+<div class="note">
+  <strong>💡 Совет для проекта «Восточная Здравница»:</strong> QST (Qigong Sensory Training) — единственный даосский метод с Low–Moderate GRADE, выполняется родителями дома (15 мин/день), не требует клиники, визы или переводчика. Идеален как «hero product» для PWA.
+</div>
+
+</div>
+
+<footer>
+  <p>📖 <a href="index.html">Полный отчёт</a> · 
+     💻 <a href="https://github.com/metapeka/china-clinics-guide" target="_blank">GitHub</a> · 
+     📄 <a href="https://github.com/metapeka/china-clinics-guide/raw/main/china_clinics_report.docx">Скачать DOCX</a></p>
+  <p style="margin-top:8px; font-size:.8em; opacity:.7;">Сгенерировано 2025-06-28 · Данные актуальны на момент публикации</p>
+</footer>
+
+<script>
+function filter(tag) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    const tags = card.getAttribute('data-tags');
+    if (tag === 'all' || tags.includes(tag)) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
